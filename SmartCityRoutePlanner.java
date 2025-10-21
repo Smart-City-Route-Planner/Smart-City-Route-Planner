@@ -61,7 +61,7 @@ class AVLTree {
    
     // Get balance factor of node
     int getBalance(AVLNode node) {
-        if (node = null) return 0;
+        if (node == null) return 0;
         return height(node.left) - height(node.right);
     }
 
