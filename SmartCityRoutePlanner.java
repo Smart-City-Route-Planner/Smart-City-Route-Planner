@@ -201,3 +201,10 @@ class TransportNetwork {
         adjacencyList.put(location, new ArrayList<>());
         return true;
     } 
+
+    // Remove a location from the network
+    public boolean removeLocation(String location) {
+        if (!locationTree.contains(location)) {
+           
+        }
+
