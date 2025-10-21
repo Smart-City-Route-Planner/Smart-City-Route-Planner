@@ -205,6 +205,6 @@ class TransportNetwork {
     // Remove a location from the network
     public boolean removeLocation(String location) {
         if (!locationTree.contains(location)) {
-           
+            return false; // Location doesn't exist
         }
 
