@@ -199,5 +199,5 @@ class TransportNetwork {
 
         locationTree.insert(location);
         adjacencyList.put(location, new ArrayList<>());
-      
+        return true;
     } 
