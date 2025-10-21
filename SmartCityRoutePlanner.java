@@ -65,3 +65,31 @@ class AVLTree {
         return height(node.left) - height(node.right);
     }
 
+
+    // Insert a location into the AVL tree
+    AVLNode insert(AVLNode node, String location) {
+        if (node == null) return new AVLNode(location);
+
+        if (location.compareTo(node.location) < 0) node.left = insert(node.left, location);
+        else if (location.compareTo(node.location) > 0) node.right = insert(node.right, location);
+        else return node;
+
+        node.height = 1 + max(height(node.left), height(node.right));
+
+        int balance = getBalance(node);
+
+        if (balance > 1 && location.compareTo(node.left.location) < 0) return rightRotate(node);
+        if (balance < -1 && location.compareTo(node.right.location) > 0) return leftRotate(node);
+        if (balance > 1 && location.compareTo(node.left.location) > 0) {
+            node.left = leftRotate(node.left);
+            return rightRotate(node);
+        }
+        if (balance < -1 && location.compareTo(node.right.location) < 0) {
+            node.right = rightRotate(node.right);
+            return leftRotate(node);
+        }
+
+        return node;
+    }
+
+
