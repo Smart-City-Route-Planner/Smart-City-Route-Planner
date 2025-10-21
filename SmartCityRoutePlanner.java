@@ -9,3 +9,16 @@ enum AddRoadStatus {
     LOCATION2_NOT_FOUND,
     SAME_LOCATION
 }
+
+// AVL Tree Node for storing location data
+class AVLNode {
+    String location;
+    AVLNode left, right;
+    int height;
+
+    public AVLNode(String location) {
+        this.location = location;
+        this.height = 1;
+    }
+}
+
