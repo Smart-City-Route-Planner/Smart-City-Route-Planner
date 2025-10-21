@@ -47,7 +47,7 @@ class AVLTree {
         x.height = max(height(x.left), height(x.right)) + 1;
         return x;
     }
-
+    
     // Left rotate subtree rooted with x
     AVLNode leftRotate(AVLNode x) {
         AVLNode y = x.right;
