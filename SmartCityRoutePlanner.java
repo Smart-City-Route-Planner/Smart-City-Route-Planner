@@ -97,4 +97,9 @@ class AVLTree {
         root = insert(root, location);
     }
 
+ // Check if location exists in the AVL Tree
+    public boolean contains(String location) {
+        return contains(root, location);
+    }
+
 
