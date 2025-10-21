@@ -208,3 +208,7 @@ class TransportNetwork {
             return false; // Location doesn't exist
         }
 
+            // Remove all connections to this location
+        for (String loc : adjacencyList.keySet()) {
+            adjacencyList.get(loc).remove(location);
+        }
