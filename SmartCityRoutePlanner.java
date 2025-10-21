@@ -158,3 +158,10 @@ class AVLTree {
         return root;
     }
 
+    // Find the node with minimum value
+    private AVLNode minValueNode(AVLNode node) {
+        AVLNode current = node;
+        while (current.left != null) currentcurrent.left;
+        return current;
+    }
+
