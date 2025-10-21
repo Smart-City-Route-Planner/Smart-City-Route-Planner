@@ -92,4 +92,9 @@ class AVLTree {
         return node;
     }
 
+     // Public insert method
+    public void insert(String location) {
+        root = insert(root, location);
+    }
+
 
