@@ -118,3 +118,23 @@ class AVLTree {
  private AVLNode delete(AVLNode root, String location) {
         if (root == null) return root;
 
+
+        if (location.compareTo(root.location) < 0) root.left = delete(root.left, location);
+        else if (location.compareTo(root.location) > 0) root.right = delete(root.right, location);
+        else {
+            if (root.left == null || root.right == null) {
+                AVLNode temp = null;
+                if (root.left == null) temp = root.right;
+                else temp = root.left;
+                if (temp == null) {
+                    temp = root;
+                    root = null;
+                } else root = temp;
+            } else {
+                AVLNode temp = minValueNode(root.right);
+                root.location = temp.location;
+                root.right = delete(root.right, temp.location);
+            }
+        }
+
+
