@@ -58,4 +58,10 @@ class AVLTree {
         y.height = max(height(y.left), height(y.right)) + 1;
         return y;
     }
-    
+   
+    // Get balance factor of node
+    int getBalance(AVLNode node) {
+        if (node == null) return 0;
+        return height(node.left) - height(node.right);
+    }
+
