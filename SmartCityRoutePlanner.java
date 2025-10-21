@@ -212,3 +212,8 @@ class TransportNetwork {
         for (String loc : adjacencyList.keySet()) {
             adjacencyList.get(loc).remove(location);
         }
+        adjacencyList.remove(location);
+        locationTree.delete(location);
+        return true;
+    }
+}
