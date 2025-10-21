@@ -173,4 +173,11 @@ class AVLTree {
         }
     }
 
+     // Public method to get all locations
+    public List<String> getAllLocations() {
+        List<String> locations = new ArrayList<>();
+        inorder(root, locations);
+        return locations;
+    }
+}
 
