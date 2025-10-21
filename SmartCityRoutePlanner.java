@@ -161,7 +161,16 @@ class AVLTree {
     // Find the node with minimum value
     private AVLNode minValueNode(AVLNode node) {
         AVLNode current = node;
-        while (current.left != null) currentcurrent.left;
+        while (current.left != null) current = current.left;
         return current;
     }
+     // In-order traversal to get all locations
+    public void inorder(AVLNode node, List<String> locations) {
+        if (node != null) {
+            inorder(node.left, locations);
+            locations.add(node.location);
+            inorder(node.right, locations);
+        }
+    }
+
 
