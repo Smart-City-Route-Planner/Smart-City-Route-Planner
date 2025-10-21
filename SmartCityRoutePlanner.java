@@ -181,3 +181,12 @@ class AVLTree {
     }
 }
 
+// Graph representation using adjacency list
+class TransportNetwork {
+    private Map<String, List<String>> adjacencyList;
+    private AVLTree locationTree;
+
+    public TransportNetwork() {
+        adjacencyList = new HashMap<>();
+        locationTree = new AVLTree();
+    }
