@@ -190,3 +190,14 @@ class TransportNetwork {
         adjacencyList = new HashMap<>();
         locationTree = new AVLTree();
     }
+
+   // Add a location to the network
+    public boolean addLocation(String location) {
+        if (locationTree.contains(location)) {
+            
+        }
+
+        locationTree.insert(location);
+        adjacencyList.put(location, new ArrayList<>());
+      
+    } 
