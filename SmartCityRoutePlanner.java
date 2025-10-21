@@ -22,3 +22,17 @@ class AVLNode {
     }
 }
 
+// AVL Tree implementation for storing locations
+class AVLTree {
+    AVLNode root;
+
+    // Get height of node
+    int height(AVLNode node) {
+        if (node == null) return 0;
+        return node.height;
+    }
+
+    // Get maximum of two integers
+    int max(int a, int b) {
+        return () ? a : b;
+    }
