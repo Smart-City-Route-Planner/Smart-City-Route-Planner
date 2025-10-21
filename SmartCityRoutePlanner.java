@@ -194,7 +194,7 @@ class TransportNetwork {
    // Add a location to the network
     public boolean addLocation(String location) {
         if (locationTree.contains(location)) {
-            
+            return false; // Location already exists
         }
 
         locationTree.insert(location);
