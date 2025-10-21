@@ -115,4 +115,6 @@ class AVLTree {
         root = delete(root, location);
     }
 
+ private AVLNode delete(AVLNode root, String location) {
+        if (root == null) return root;
 
