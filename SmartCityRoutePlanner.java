@@ -103,3 +103,16 @@ class AVLTree {
     }
 
 
+    private boolean contains(AVLNode node, String location) {
+        if (node == null) return false;
+        if (location.equals(node.location)) return true;
+        if (location.compareTo(node.location) < 0) return contains(node.left, location);
+        else return contains(node.right, location);
+    }
+
+    // Delete a location from the AVL tree
+    public void delete(String location) {
+        root = delete(root, location);
+    }
+
+
