@@ -304,7 +304,7 @@ class TransportNetwork {
         }
 
         private static int getValidChoice(int min, int max) {
-            int choice = 1;
+            int choice = -1;
             while (choice < min || choice > max) {
                 try {
                     choice = Integer.parseInt(scanner.nextLine());
