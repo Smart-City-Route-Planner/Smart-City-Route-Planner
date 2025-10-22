@@ -250,3 +250,45 @@ class TransportNetwork {
         return true;
     }
     
+ // Main class for Smart City Route Planner
+    public class SmartCityRoutePlanner {
+        private static TransportNetwork network = new TransportNetwork();
+        private static Scanner scanner = new Scanner(System.in);
+
+        public static void main(String[] args) {
+            boolean running = true;
+            
+            while (running) {
+                displayMenu();
+                int choice = getValidChoice(1, 7);
+
+                switch (choice) {
+                    case 1:
+                        addLocation();
+                        break;
+                    case 2:
+                        removeLocation();
+                        break;
+                    case 3:
+                        addRoad();
+                        break;
+                    case 4:
+                        removeRoad();
+                        break;
+                    case 5:
+                        displayAllConnections();
+                        break;
+                    case 6:
+                        displayAllLocations();
+                        break;
+                    case 7:
+                        running = false;
+                        System.out.println("Exiting Smart City Route Planner. Goodbye!");
+                        break;
+                }
+            }
+
+            scanner.close();
+        }
+
+
