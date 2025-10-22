@@ -303,4 +303,17 @@ class TransportNetwork {
             System.out.print("Enter your choice: ");
         }
 
-
+        private static int getValidChoice(int min, int max) {
+            int choice = 1;
+            while (choice < min || choice > max) {
+                try {
+                    choice = Integer.parseInt(scanner.nextLine());
+                    if (choice < min || choice > max) {
+                        System.out.print("Invalid choice. Please enter a number between " + min + " and " + max + ": ");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.print("Invalid input. Please enter a number: ");
+                }
+            }
+            return choice;
+        }
