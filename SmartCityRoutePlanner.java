@@ -236,3 +236,16 @@ class TransportNetwork {
         if (!adjacencyList.get(location2).contains(location1)) {
             adjacencyList.get(location2).add(location1);
         }
+return AddRoadStatus.SUCCESS;
+    }
+
+    // Remove a road between two locations
+    public boolean removeRoad(String location1, String location2) {
+        if (!locationTree.contains(location1) || !locationTree.contains(location2)) {
+            return false; // One or both locations don't exist
+        }
+
+        adjacencyList.get(location1).remove(location2);
+        adjacencyList.get(location2).remove(location1);
+        return true;
+    }
