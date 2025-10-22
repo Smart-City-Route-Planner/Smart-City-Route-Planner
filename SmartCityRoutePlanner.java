@@ -208,15 +208,15 @@ class TransportNetwork {
             return false; // Location doesn't exist
         }
 
-            // Remove all connections to this location
+        // Remove all connections to this location
         for (String loc : adjacencyList.keySet()) {
             adjacencyList.get(loc).remove(location);
         }
+
         adjacencyList.remove(location);
         locationTree.delete(location);
-        return true;
+        return true;
     }
-
 
 // Add a road between two locations
     public AddRoadStatus addRoad(String location1, String location2) {
