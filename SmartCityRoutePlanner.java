@@ -191,7 +191,7 @@ class TransportNetwork {
         locationTree = new AVLTree();
     }
 
-   // Add a location to the network
+ // Add a location to the network
     public boolean addLocation(String location) {
         if (locationTree.contains(location)) {
             return false; // Location already exists
@@ -200,7 +200,7 @@ class TransportNetwork {
         locationTree.insert(location);
         adjacencyList.put(location, new ArrayList<>());
         return true;
-    } 
+    }
 
     // Remove a location from the network
     public boolean removeLocation(String location) {
