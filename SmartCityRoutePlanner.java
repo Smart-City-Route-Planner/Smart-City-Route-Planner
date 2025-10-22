@@ -407,5 +407,5 @@ class TransportNetwork {
         private static void displayAllLocations() {
             System.out.println("\n--- All Locations ---");
             network.displayAllLocations();
-        }
+        }
     }
