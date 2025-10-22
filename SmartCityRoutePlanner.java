@@ -223,3 +223,6 @@ class TransportNetwork {
         if (!locationTree.contains(location1)) {
             return AddRoadStatus.LOCATION1_NOT_FOUND;
         }
+        if (!locationTree.contains(location1)) {
+            return AddRoadStatus.LOCATION2_NOT_FOUND;
+        }
