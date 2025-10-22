@@ -344,7 +344,7 @@ class TransportNetwork {
             }
 
             if (network.removeLocation(location)) {
-                System.out.println("Location '" +  + "' removed successfully!");
+                System.out.println("Location '" + location  + "' removed successfully!");
             } else {
                 System.out.println("Location '" + location + "' does not exist!");
             }
