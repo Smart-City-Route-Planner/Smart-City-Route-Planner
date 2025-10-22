@@ -218,28 +218,7 @@ class TransportNetwork {
         return true;
     }
 
-// Add a road between two locations
-    public AddRoadStatus addRoad(String location1, String location2) {
-        if (!locationTree.contains(location1)) {
-            return AddRoadStatus.LOCATION1_NOT_FOUND;
-        }
-        if (!locationTree.contains(location2)) {
-            return AddRoadStatus.LOCATION2_NOT_FOUND;
-        }
-        if (location1.equals(location2)) {
-            return AddRoadStatus.SAME_LOCATION;
-        }
-        if (!adjacencyList.get(location1).contains(location2)) {
-            adjacencyList.get(location1).add(location2);
-        }
-
-        if (!adjacencyList.get(location2).contains(location1)) {
-            adjacencyList.get(location2).add(location1);
-        }
-        	return AddRoadStatus.SUCCESS;
-    }
-
-    // Remove a road between two locations
+   // Remove a road between two locations
     public boolean removeRoad(String location1, String location2) {
         if (!locationTree.contains(location1) || !locationTree.contains(location2)) {
             return false; // One or both locations don't exist
@@ -249,6 +228,84 @@ class TransportNetwork {
         adjacencyList.get(location2).remove(location1);
         return true;
     }
+
+    // DFS traversal using a stack
+    public void dfsTraversal(String startLocation) {
+        if (!locationTree.contains(startLocation)) {
+            System.out.println("Location does not exist!");
+            return;
+        }
+
+        Set<String> visited = new HashSet<>();
+        Stack<String> stack = new Stack<>();
+
+        stack.push(startLocation);
+        System.out.println("DFS Traversal starting from " + startLocation + ":");
+
+        while (!stack.isEmpty()) {
+            String location = stack.pop();
+            if (!visited.contains(location)) {
+                System.out.print(location + " ");
+                visited.add(location);
+            }
+
+            for (String neighbor : adjacencyList.get(location)) {
+                if (!visited.contains(neighbor)) {
+                    stack.push(neighbor);
+                }
+            }
+        }
+        System.out.println();
+    } 
+
+    // BFS traversal using a queue
+    public void bfsTraversal(String startLocation) {
+        if (!locationTree.contains(startLocation)) {
+            System.out.println("Location does not exist!");
+            return;
+        }
+
+        Set<String> visited = new HashSet<>();
+        Queue<String> queue = new LinkedList<>();
+
+        visited.add(startLocation);
+        queue.add(startLocation);
+        System.out.println("BFS Traversal starting from " + startLocation + ":");
+
+        while (!queue.isEmpty()) {
+            String location = queue.poll();
+            System.out.print(location + " ");
+
+            for (String neighbor : adjacencyList.get(location)) {
+                if (!visited.contains(neighbor)) {
+                    visited.add(neighbor);
+                    queue.add(neighbor);
+                }
+            }
+        }
+        System.out.println();
+    }
+
+    // Display all connections in the network
+    public void displayAllConnections() {
+        for (String location : adjacencyList.keySet()) {
+            System.out.print(location + " is connected to: ");
+            List<String> connections = adjacencyList.get(location);
+            if (connections.isEmpty()) {
+                System.out.println("No connections");
+            } else {
+                for (int i = 0; i < connections.size(); i++) {
+                    System.out.print(connections.get(i));
+                    if (i < connections.size() - 1) {
+                        System.out.print(", ");
+                    }
+                }
+                System.out.println();
+            }
+        }
+    }
+
+
     
  // Main class for Smart City Route Planner
     public class SmartCityRoutePlanner {
