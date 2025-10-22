@@ -236,7 +236,7 @@ class TransportNetwork {
         if (!adjacencyList.get(location2).contains(location1)) {
             adjacencyList.get(location2).add(location1);
         }
-return AddRoadStatus.SUCCESS;
+        	return AddRoadStatus.SUCCESS;
     }
 
     // Remove a road between two locations
@@ -250,11 +250,3 @@ return AddRoadStatus.SUCCESS;
         return true;
     }
     
- // Main class for Smart City Route Planner
-    public class SmartCityRoutePlanner {
-        private static TransportNetwork network = new TransportNetwork();
-        private static Scanner scanner = new Scanner(System.in);
-
-        public static void main(String[] args) {
-            boolean running = true;
-
