@@ -250,3 +250,11 @@ class TransportNetwork {
         return true;
     }
     
+ // Main class for Smart City Route Planner
+    public class SmartCityRoutePlanner {
+        private static TransportNetwork network = new TransportNetwork();
+        private static Scanner scanner = new Scanner(System.in);
+
+        public static void main(String[] args) {
+            boolean running = true;
+
