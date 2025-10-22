@@ -208,7 +208,7 @@ class TransportNetwork {
             return false; // Location doesn't exist
         }
 
-    // Remove all connections to this location
+            // Remove all connections to this location
         for (String loc : adjacencyList.keySet()) {
             adjacencyList.get(loc).remove(location);
         }
@@ -216,14 +216,37 @@ class TransportNetwork {
         locationTree.delete(location);
         return true;
     }
-    
- // Main class for Smart City Route Planner
-    public class SmartCityRoutePlanner {
-        private static TransportNetwork network = new TransportNetwork();
-        private static Scanner scanner = new Scanner(System.in);
-
-        public static void main(String[] args) {
-            boolean running = true;
-
-
 }
+
+// Add a road between two locations
+    public AddRoadStatus addRoad(String location1, String location2) {
+        if (!locationTree.contains(location1)) {
+            return AddRoadStatus.LOCATION1_NOT_FOUND;
+        }
+        if (!locationTree.contains(location2)) {
+            return AddRoadStatus.LOCATION2_NOT_FOUND;
+        }
+        if (location1.equals(location2)) {
+            return AddRoadStatus.SAME_LOCATION;
+        }
+        if (!adjacencyList.get(location1).contains(location2)) {
+            adjacencyList.get(location1).add(location2);
+        }
+
+        if (!adjacencyList.get(location2).contains(location1)) {
+            adjacencyList.get(location2).add(location1);
+        }
+        	return AddRoadStatus.SUCCESS;
+    }
+
+    // Remove a road between two locations
+    public boolean removeRoad(String location1, String location2) {
+        if (!locationTree.contains(location1) || !locationTree.contains(location2)) {
+            return false; // One or both locations don't exist
+        }
+
+        adjacencyList.get(location1).remove(location2);
+        adjacencyList.get(location2).remove(location1);
+        return true;
+    }
+    
