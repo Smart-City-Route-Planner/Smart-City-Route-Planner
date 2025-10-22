@@ -217,3 +217,9 @@ class TransportNetwork {
         return true;
     }
 }
+
+// Add a road between two locations
+    public AddRoadStatus addRoad(String location1, String location2) {
+        if (!locationTree.contains(location1)) {
+            return AddRoadStatus.LOCATION1_NOT_FOUND;
+        }
