@@ -257,7 +257,7 @@ class TransportNetwork {
 
         public static void main(String[] args) {
             boolean running = true;
-            
+
             while (running) {
                 displayMenu();
                 int choice = getValidChoice(1, 7);
@@ -333,7 +333,7 @@ class TransportNetwork {
                 System.out.println("Location '" + location + "' already exists!");
             }
         }
-        
+
         private static void removeLocation() {
             System.out.print("Enter the name of the location to remove: ");
             String location = scanner.nextLine().trim();
@@ -344,11 +344,12 @@ class TransportNetwork {
             }
 
             if (network.removeLocation(location)) {
-                System.out.println("Location '" + location  + "' removed successfully!");
+                System.out.println("Location '" + location + "' removed successfully!");
             } else {
                 System.out.println("Location '" + location + "' does not exist!");
             }
         }
+
         private static void addRoad() {
             System.out.print("Enter the first location: ");
             String location1 = scanner.nextLine().trim();
@@ -378,54 +379,7 @@ class TransportNetwork {
                     break;
             }
         }
-        
-        private static void addRoad() {
-            System.out.print("Enter the first location: ");
-            String location1 = scanner.nextLine().trim();
 
-            System.out.print("Enter the second location: ");
-            String location2 = scanner.nextLine().trim();
-
-            if (location1.isEmpty() || location2.isEmpty()) {
-                System.out.println("Location names cannot be empty!");
-                return;
-            }
-
-            AddRoadStatus status = network.addRoad(location1, location2);
-
-            switch (status) {
-                case SUCCESS:
-                    System.out.println("Road between '" + location1 + "' and '" + location2 + "' added successfully!");
-                    break;
-                case LOCATION1_NOT_FOUND:
-                    System.out.println("Failed: Location '" + location1 + "' does not exist. Please add it first.");
-                    break;
-                case LOCATION2_NOT_FOUND:
-                    System.out.println("Failed: Location '" + location2 + "' does not exist. Please add it first.");
-                    break;
-                case SAME_LOCATION:
-                    System.out.println("Failed: Cannot connect a location to itself.");
-                    break;
-            }
-        }
-        private static void removeRoad() {
-            System.out.print("Enter the first location: ");
-            String location1 = scanner.nextLine().trim();
-
-            System.out.print("Enter the second location: ");
-            String location2 = scanner.nextLine().trim();
-
-            if (location1.isEmpty() || location2.isEmpty()) {
-                System.out.println("Location names cannot be empty!");
-                return;
-            }
-
-            if (network.removeRoad(location1, location2)) {
-                System.out.println("Road between '" + location1 + "' and '" + location2 + "' removed successfully!");
-            } else {
-                System.out.println("Failed to remove road. Please check if both locations exist.");
-            }
-        }
         private static void removeRoad() {
             System.out.print("Enter the first location: ");
             String location1 = scanner.nextLine().trim();
