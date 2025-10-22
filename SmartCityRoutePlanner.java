@@ -408,3 +408,21 @@ class TransportNetwork {
                     break;
             }
         }
+        private static void () {
+            System.out.print("Enter the first location: ");
+            String location1 = scanner.nextLine().trim();
+
+            System.out.print("Enter the second location: ");
+            String location2 = scanner.nextLine().trim();
+
+            if (location1.isEmpty() || location2.isEmpty()) {
+                System.out.println("Location names cannot be empty!");
+                return;
+            }
+
+            if (network.removeRoad(location1, location2)) {
+                System.out.println("Road between '" + location1 + "' and '" + location2 + "' removed successfully!");
+            } else {
+                System.out.println("Failed to remove road. Please check if both locations exist.");
+            }
+        }
