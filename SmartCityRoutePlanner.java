@@ -317,3 +317,19 @@ class TransportNetwork {
             }
             return choice;
         }
+
+        private static void addLocation() {
+            System.out.print("Enter the name of the new location: ");
+            String location = scanner.nextLine().trim();
+
+            if (location.isEmpty()) {
+                System.out.println("Location name cannot be empty!");
+                return;
+            }
+
+            if (network.addLocation(location)) {
+                System.out.println("Location '" + location + "' added successfully!");
+            } else {
+                System.out.println("Location '" + location + "' already exists!");
+            }
+        }
