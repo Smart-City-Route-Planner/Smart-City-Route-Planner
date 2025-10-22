@@ -226,3 +226,6 @@ class TransportNetwork {
         if (!locationTree.contains(location2)) {
             return AddRoadStatus.LOCATION2_NOT_FOUND;
         }
+        if (location1.equals(location2)) {
+            return AddRoadStatus.SAME_LOCATION;
+        }
