@@ -256,7 +256,7 @@ class TransportNetwork {
             }
         }
         System.out.println();
-    }
+    } 
 
     // BFS traversal using a queue
     public void bfsTraversal(String startLocation) {
