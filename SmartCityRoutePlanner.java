@@ -333,3 +333,19 @@ class TransportNetwork {
                 System.out.println("Location '" + location + "' already exists!");
             }
         }
+        
+        private static void removeLocation() {
+            System.out.print("Enter the name of the location to remove: ");
+            String location = scanner.nextLine().trim();
+
+            if (location.isEmpty()) {
+                System.out.println("Location name cannot be empty!");
+                return;
+            }
+
+            if (network.removeLocation(location)) {
+                System.out.println("Location '" +  + "' removed successfully!");
+            } else {
+                System.out.println("Location '" + location + "' does not exist!");
+            }
+        }
