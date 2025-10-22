@@ -349,3 +349,62 @@ class TransportNetwork {
                 System.out.println("Location '" + location + "' does not exist!");
             }
         }
+        private static void addRoad() {
+            System.out.print("Enter the first location: ");
+            String location1 = scanner.nextLine().trim();
+
+            System.out.print("Enter the second location: ");
+            String location2 = scanner.nextLine().trim();
+
+            if (location1.isEmpty() || location2.isEmpty()) {
+                System.out.println("Location names cannot be empty!");
+                return;
+            }
+
+            AddRoadStatus status = network.addRoad(location1, location2);
+
+            switch (status) {
+                case SUCCESS:
+                    System.out.println("Road between '" + location1 + "' and '" + location2 + "' added successfully!");
+                    break;
+                case LOCATION1_NOT_FOUND:
+                    System.out.println("Failed: Location '" + location1 + "' does not exist. Please add it first.");
+                    break;
+                case LOCATION2_NOT_FOUND:
+                    System.out.println("Failed: Location '" + location2 + "' does not exist. Please add it first.");
+                    break;
+                case SAME_LOCATION:
+                    System.out.println("Failed: Cannot connect a location to itself.");
+                    break;
+            }
+        }
+        
+        private static void addRoad() {
+            System.out.print("Enter the first location: ");
+            String location1 = scanner.nextLine().trim();
+
+            System.out.print("Enter the second location: ");
+            String location2 = scanner.nextLine().trim();
+
+            if (location1.isEmpty() || location2.isEmpty()) {
+                System.out.println("Location names cannot be empty!");
+                return;
+            }
+
+            AddRoadStatus status = network.addRoad(location1, location2);
+
+            switch (status) {
+                case SUCCESS:
+                    System.out.println("Road between '" + location1 + "' and '" + location2 + "' added successfully!");
+                    break;
+                case LOCATION1_NOT_FOUND:
+                    System.out.println("Failed: Location '" + location1 + "' does not exist. Please add it first.");
+                    break;
+                case LOCATION2_NOT_FOUND:
+                    System.out.println("Failed: Location '" + location2 + "' does not exist. Please add it first.");
+                    break;
+                case SAME_LOCATION:
+                    System.out.println("Failed: Cannot connect a location to itself.");
+                    break;
+            }
+        }
