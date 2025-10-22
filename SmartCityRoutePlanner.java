@@ -229,3 +229,10 @@ class TransportNetwork {
         if (location1.equals(location2)) {
             return AddRoadStatus.SAME_LOCATION;
         }
+        if (!adjacencyList.get(location1).contains(location2)) {
+            adjacencyList.get(location1).add(location2);
+        }
+
+        if (!adjacencyList.get(location2).contains(location1)) {
+            adjacencyList.get(location2).add(location1);
+        }
