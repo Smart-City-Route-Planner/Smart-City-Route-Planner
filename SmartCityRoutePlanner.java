@@ -208,7 +208,7 @@ class TransportNetwork {
             return false; // Location doesn't exist
         }
 
-            // Remove all connections to this location
+    // Remove all connections to this location
         for (String loc : adjacencyList.keySet()) {
             adjacencyList.get(loc).remove(location);
         }
@@ -216,4 +216,14 @@ class TransportNetwork {
         locationTree.delete(location);
         return true;
     }
+    
+ // Main class for Smart City Route Planner
+    public class SmartCityRoutePlanner {
+        private static TransportNetwork network = new TransportNetwork();
+        private static Scanner scanner = new Scanner(System.in);
+
+        public static void main(String[] args) {
+            boolean running = true;
+
+
 }
